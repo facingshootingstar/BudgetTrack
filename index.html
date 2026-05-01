@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BudgetTrack — Expense Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <header class="header"><span class="logo">💰 <b>Budget<span class="accent">Track</span></b></span>
+        <button class="btn btn-sm" onclick="exportCSV()">📥 Export CSV</button></header>
+    <div class="summary">
+        <div class="sum-card"><div class="sum-label">Balance</div><div class="sum-val" id="balance">$0.00</div></div>
+        <div class="sum-card income"><div class="sum-label">Income</div><div class="sum-val" id="income">$0.00</div></div>
+        <div class="sum-card expense"><div class="sum-label">Expenses</div><div class="sum-val" id="expense">$0.00</div></div>
+    </div>
+    <div class="add-form">
+        <input type="text" id="desc" class="input" placeholder="Description">
+        <input type="number" id="amount" class="input input-sm" placeholder="Amount" step="0.01">
+        <select id="category" class="input input-sm">
+            <option value="salary">💼 Salary</option><option value="food">🍔 Food</option><option value="transport">🚗 Transport</option>
+            <option value="shopping">🛒 Shopping</option><option value="bills">📄 Bills</option><option value="entertainment">🎮 Fun</option><option value="other">📦 Other</option>
+        </select>
+        <select id="type" class="input input-sm">
+            <option value="expense">− Expense</option><option value="income">+ Income</option>
+        </select>
+        <button class="btn btn-primary" onclick="addTransaction()">Add</button>
+    </div>
+    <div class="filter-bar">
+        <select id="filter-cat" class="input input-xs" onchange="render()"><option value="all">All Categories</option>
+            <option value="salary">💼 Salary</option><option value="food">🍔 Food</option><option value="transport">🚗 Transport</option>
+            <option value="shopping">🛒 Shopping</option><option value="bills">📄 Bills</option><option value="entertainment">🎮 Fun</option><option value="other">📦 Other</option></select>
+        <span class="tx-count" id="tx-count"></span>
+    </div>
+    <div class="transactions" id="transactions"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
